@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, lab]
     # Splunk bundles Python 3.9 to 3.13. The runner images no longer carry 3.9, so each version
     # runs in its official container.
     container: python:${{ matrix.python }}-slim
@@ -23,7 +23,7 @@ jobs:
       - run: python -m pytest -q
 
   scrub:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, lab]
     steps:
       - uses: actions/checkout@v4
       - name: Scrub check
